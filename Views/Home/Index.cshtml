@@ -1,0 +1,171 @@
+﻿@model IEnumerable<OnlineBookStore.Models.Book>
+
+@{
+    ViewData["Title"] = "Online Book Store";
+}
+
+<style>
+    body {
+        background-color: #f5f3ef;
+        font-family: Arial, sans-serif;
+    }
+
+    .hero {
+        background: linear-gradient(135deg, #172554, #4338ca);
+        color: white;
+        padding: 60px 30px;
+        border-radius: 15px;
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+        font-weight: bold;
+    }
+
+    .hero p {
+        font-size: 18px;
+        margin-top: 15px;
+    }
+
+    .section-title {
+        text-align: center;
+        font-weight: bold;
+        color: #172554;
+        margin-bottom: 30px;
+    }
+
+    .book-card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: 0.3s;
+        height: 100%;
+    }
+
+    .book-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .book-cover {
+        background: #e0e7ff;
+        height: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-size: 55px;
+    }
+
+    .book-card h4 {
+        color: #172554;
+        font-weight: bold;
+    }
+
+    .book-price {
+        color: #16a34a;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .category {
+        color: #64748b;
+    }
+
+    .footer-section {
+        background: #172554;
+        color: white;
+        padding: 20px;
+        text-align: center;
+        border-radius: 10px;
+        margin-top: 40px;
+    }
+    .book-image {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 10px;
+    }
+</style>
+
+<div class="hero">
+    <h1>Welcome to Online Book Store</h1>
+
+    <p>
+        Discover amazing books and expand your knowledge.
+    </p>
+
+    <p>
+        Your favorite books are just one click away!
+    </p>
+</div>
+
+<h2 class="section-title">Featured Books</h2>
+
+<div class="row">
+
+    @foreach (var book in Model)
+    {
+        <div class="col-md-4">
+            <div class="book-card">
+
+                <div class="book-cover">
+                    @if (!string.IsNullOrEmpty(book.Image))
+                    {
+                        <img src="@book.Image"
+                             alt="@book.Title"
+                             class="book-image" />
+                    }
+                    else
+                    {
+                        <span>📚</span>
+                    }
+                </div>
+
+                <h4>@book.Title</h4>
+
+                <p class="category">
+                    Author: @book.Author
+                </p>
+
+                <p class="category">
+                    Category: @book.Category
+                </p>
+
+                <p class="book-price">
+                    Rs. @book.Price
+                </p>
+
+                <p>Available Stock: @book.Stock</p>
+
+                @if (book.Stock > 0)
+                {
+                    <form asp-controller="Cart" asp-action="Add" method="get">
+                        <input type="hidden" name="id" value="@book.Id" />
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Add to Cart
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <button class="btn btn-secondary w-100" disabled>
+                        Out of Stock
+                    </button>
+                }
+            </div>
+        </div>
+    }
+
+</div>
+
+<div class="footer-section">
+    <h4>Online Book Store</h4>
+    <p>Read More. Learn More. Grow More.</p>
+    <p>© 2026 Online Book Store</p>
+</div>

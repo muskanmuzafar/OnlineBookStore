@@ -1,0 +1,155 @@
+﻿@model IEnumerable<OnlineBookStore.Models.Order>
+
+@{
+    ViewData["Title"] = "Manage Orders";
+}
+
+<div class="container mt-4 mb-5">
+
+    <h2 class="text-center mb-4">📦 Manage Customer Orders</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    @foreach (var order in Model)
+    {
+        <div class="card shadow mb-4">
+
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Order #@order.OrderId</h5>
+            </div>
+
+            <div class="card-body">
+
+                <h5>Customer Information</h5>
+
+                <div class="row">
+                    <div class="col-md-6 mb-2">
+                        <strong>Customer Name:</strong> @order.FullName
+                    </div>
+
+                    <div class="col-md-6 mb-2">
+                        <strong>Username:</strong> @order.UserName
+                    </div>
+
+                    <div class="col-md-6 mb-2">
+                        <strong>Mobile Number:</strong> @order.PhoneNumber
+                    </div>
+
+                    <div class="col-md-6 mb-2">
+                        <strong>Email:</strong> @order.Email
+                    </div>
+
+                    <div class="col-md-6 mb-2">
+                        <strong>City:</strong> @order.City
+                    </div>
+
+                    <div class="col-md-6 mb-2">
+                        <strong>Postal Code:</strong> @order.PostalCode
+                    </div>
+
+                    <div class="col-12 mb-2">
+                        <strong>Complete Address:</strong> @order.Address
+                    </div>
+
+                    <div class="col-md-6 mb-2">
+                        <strong>Payment Method:</strong> @order.PaymentMethod
+                    </div>
+
+                    <div class="col-md-6 mb-2">
+                        <strong>Order Date:</strong>
+                        @order.OrderDate.ToString("dd-MM-yyyy")
+                    </div>
+
+                    <div class="col-12 mb-2">
+                        <strong>Order Notes:</strong>
+                        @(string.IsNullOrWhiteSpace(order.OrderNotes)
+                            ? "No additional notes"
+                            : order.OrderNotes)
+                    </div>
+                </div>
+
+                <hr />
+
+                <h5>Order Summary</h5>
+
+                <p>
+                    <strong>Total Amount:</strong>
+                    Rs. @order.TotalAmount
+                </p>
+
+                <p>
+                    <strong>Current Status:</strong>
+                    @if (order.Status == "Cancelled")
+                    {
+                        <span class="badge bg-danger">Cancelled</span>
+                    }
+                    else if (order.Status == "Delivered")
+                    {
+                        <span class="badge bg-primary">Delivered</span>
+                    }
+                    else if (order.Status == "Confirmed")
+                    {
+                        <span class="badge bg-success">Confirmed</span>
+                    }
+                    else if (order.Status == "Shipped")
+                    {
+                        <span class="badge bg-info text-dark">Shipped</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">@order.Status</span>
+                    }
+                </p>
+
+                <form asp-controller="Admin"
+                      asp-action="UpdateOrderStatus"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" name="id" value="@order.OrderId" />
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <select name="status" class="form-select">
+                                <option value="Pending" selected="@(order.Status == "Pending")">Pending</option>
+                                <option value="Confirmed" selected="@(order.Status == "Confirmed")">Confirmed</option>
+                                <option value="Shipped" selected="@(order.Status == "Shipped")">Shipped</option>
+                                <option value="Delivered" selected="@(order.Status == "Delivered")">Delivered</option>
+                                <option value="Cancelled" selected="@(order.Status == "Cancelled")">Cancelled</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3 mt-2 mt-md-0">
+                            <button type="submit" class="btn btn-primary w-100">
+                                Update Status
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <p class="text-center text-muted">No orders found yet.</p>
+    }
+
+    <a asp-controller="Admin"
+       asp-action="Index"
+       class="btn btn-secondary mt-2">
+        ⬅ Back to Dashboard
+    </a>
+
+</div>

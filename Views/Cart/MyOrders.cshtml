@@ -1,0 +1,58 @@
+﻿@model IEnumerable<OnlineBookStore.Models.Order>
+
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">📦 My Orders</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            You have not placed any orders yet.
+            <br />
+            <a asp-controller="Home" asp-action="Index"
+               class="btn btn-primary mt-3">
+                Start Shopping
+            </a>
+        </div>
+    }
+    else
+    {
+        @foreach (var order in Model)
+        {
+            <div class="card shadow mb-4">
+                <div class="card-header bg-dark text-white">
+                    <strong>Order #@order.OrderId</strong>
+                    <span class="float-end">@order.OrderDate.ToString("dd-MM-yyyy")</span>
+                </div>
+
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in order.OrderItems)
+                            {
+                                <tr>
+                                    <td>@item.Book?.Title</td>
+                                    <td>@item.Quantity</td>
+                                    <td>Rs. @item.Price</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <h5>Total: Rs. @order.TotalAmount</h5>
+                    <p>Status: <strong>@order.Status</strong></p>
+                </div>
+            </div>
+        }
+    }
+</div>

@@ -1,0 +1,128 @@
+﻿@model OnlineBookStore.Models.Order
+
+@{
+    ViewData["Title"] = "Checkout";
+    var cart = ViewBag.Cart as List<OnlineBookStore.Models.CartItem>;
+    decimal grandTotal = ViewBag.Total ?? 0;
+}
+
+<div class="container mt-4 mb-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3>📦 Order Checkout</h3>
+        </div>
+
+        <div class="card-body">
+
+            <h4>Order Summary</h4>
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Book</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (cart != null)
+                    {
+                        @foreach (var item in cart)
+                        {
+                            <tr>
+                                <td>@item.Title</td>
+                                <td>Rs. @item.Price</td>
+                                <td>@item.Quantity</td>
+                                <td>Rs. @item.Total</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+
+            <h4 class="text-end mb-4">
+                Grand Total: Rs. @grandTotal
+            </h4>
+
+            <hr />
+
+            <h4 class="mb-3">Customer Information</h4>
+
+            <form asp-controller="Cart"
+                  asp-action="PlaceOrder"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label">Full Name</label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label">Mobile Number</label>
+                    <input asp-for="PhoneNumber" class="form-control" placeholder="03XXXXXXXXX" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Email Address</label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <hr />
+
+                <h4 class="mb-3">Delivery Address</h4>
+
+                <div class="mb-3">
+                    <label asp-for="Address" class="form-label">Complete Address</label>
+                    <textarea asp-for="Address" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Address" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="City" class="form-label">City</label>
+                    <input asp-for="City" class="form-control" />
+                    <span asp-validation-for="City" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PostalCode" class="form-label">Postal Code</label>
+                    <input asp-for="PostalCode" class="form-control" />
+                </div>
+
+                <hr />
+
+                <h4 class="mb-3">Payment Method</h4>
+
+                <div class="mb-3">
+                    <select asp-for="PaymentMethod" class="form-select">
+                        <option value="Cash on Delivery">Cash on Delivery</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="OrderNotes" class="form-label">Order Notes (Optional)</label>
+                    <textarea asp-for="OrderNotes" class="form-control" rows="2"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success btn-lg">
+                    Confirm & Place Order
+                </button>
+
+                <a asp-controller="Cart"
+                   asp-action="Index"
+                   class="btn btn-secondary btn-lg">
+                    Back to Cart
+                </a>
+
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-4">
+    <h1 class="text-center mb-4">📚 Online Book Store</h1>
+    <h2 class="text-center mb-4">Admin Dashboard</h2>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+            <div class="card text-white bg-primary shadow">
+                <div class="card-body text-center">
+                    <h4>Total Books</h4>
+                    <h2>@ViewBag.TotalBooks</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card text-white bg-success shadow">
+                <div class="card-body text-center">
+                    <h4>Total Orders</h4>
+                    <h2>@ViewBag.TotalOrders</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card text-white bg-dark shadow">
+                <div class="card-body text-center">
+                    <h4>Total Customers</h4>
+                    <h2>@ViewBag.TotalCustomers</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card mt-4 shadow">
+        <div class="card-body text-center">
+            <h3>Welcome Admin!</h3>
+            <p>Manage books, customers, and orders from your dashboard.</p>
+            <div class="text-center mt-4">
+                <a asp-controller="Admin" asp-action="CreateBook"
+                   class="btn btn-primary btn-lg">
+                    ➕ Add New Book
+                    <div class="text-center mt-3">
+                        <a asp-controller="Admin" asp-action="Orders"
+                           class="btn btn-success btn-lg">
+                            📦 Manage Customer Orders
+                        </a>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
